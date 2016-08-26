@@ -36,3 +36,11 @@ The plan is to regain safety using static analysis based on formal verification.
 The previous implementation (until the addition of [feldspar-io](../../../../emilaxelsson/feldspar-io)) only supports writing pure functions, and the compiler generates a corresponding C function to be called from other C code. In contrast, RAW-Feldspar only generates a runnable `main` definition. RAW-Feldspar should allow the option of exporting functions to other C code.
 
 It would also be good to support non-inlined local functions. For example, using [fft](../../blob/master/examples/FFT.hs) twice in a program results in two pieces of similar-looking code. It is often preferred to generate a function definition from `fft` and call that twice in the program.
+
+# Optimization
+
+In the previous implementation, the whole program is a single pure function (that could contain local monadic computations). This means that powerful high-level optimizations (simplification and code motion) are performed over the whole program. In contrast, RAW-Feldspar programs are monadic sequences with pieces of pure expressions occurring under the binds. These expressions are typically quite small (but they may contain pure loops, conditionals, etc.), so the high-level optimizations are only performed for small chunks of the program.
+
+This means that generated code from RAW-Feldspar can contain common sub-expressions and useless variable assignments that would not appear in equivalent programs in the previous implementation.
+
+One solution to this problem is to apply imperative optimizations on the monadic code. However, doing this is currently quite hard since RAW-Feldspar programs use a higher-order representation of monadic code. The way forward is probably to introduce a first-order representation before code generation, and do the necessary optimizations on that representation.
