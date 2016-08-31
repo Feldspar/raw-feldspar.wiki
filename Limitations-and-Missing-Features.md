@@ -4,9 +4,6 @@ There are various libraries from the previous implementation ([feldspar-language
 
   * [Repa-style multi-dimensional vectors](../../../../Feldspar/feldspar-language/blob/master/src/Feldspar/Vector.hs)
       - Many utility functions from there could also be added to the current vector library.
-  * [Sequential vectors](../../../../Feldspar/feldspar-language/blob/master/src/Feldspar/Seq.hs)
-  * [Streams](../../../../Feldspar/feldspar-language/blob/master/src/Feldspar/Stream.hs)
-      - But note that a more powerful streaming library is available in [feldspar-synch](../../../../emilaxelsson/feldspar-synch).
   * The [Par monad](../../../../Feldspar/feldspar-language/blob/master/src/Feldspar/Par.hs)
       - It seems likely that it can be implemented just as a library on top of the [concurrency interface](../../blob/master/src/Feldspar/Run/Concurrent.hs).
   * [Bit vectors](../../../../Feldspar/feldspar-language/blob/master/src/Feldspar/BitVector.hs)
