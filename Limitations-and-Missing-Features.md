@@ -24,7 +24,7 @@ RAW-Feldspar currently allocates all memory on the stack. This is a good default
 
 ## Memory safety
 
-The previous implementation maintained a pure semantics by silently allocating and copying arrays when needed. RAW-Feldspar puts much of the memory management in the hands of the user (see [Tut4_MemoryManagement.hs](../../tree/master/examples/Tut4_MemoryManagement.hs)), which means that there are more opportunities to write nonsensical programs.
+The previous implementation maintained a pure semantics by silently allocating and copying arrays when needed. RAW-Feldspar puts much of the memory management in the hands of the user (see [Tut4_MemoryManagement.hs](../blob/master/examples/Tut4_MemoryManagement.hs)), which means that there are more opportunities to write nonsensical programs.
 
 The plan is to regain safety using static analysis based on formal verification. This work is currently carried out [in a fork](../../../../nick8325/raw-feldspar).
 
