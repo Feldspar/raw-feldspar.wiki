@@ -44,6 +44,6 @@ One solution to this problem is to apply imperative optimizations on the monadic
 
 ## Size-based simplification
 
-The previous implementation used size inference to improve the work of the simplifier for numeric expressions with known upper and lower bounds. For example, the expression `a < b` can be statically reduced to `true` if the upper bound of `a` is less than the lower bound of  `b`.
+The previous implementation used size inference to improve the work of the simplifier for numeric expressions with known upper and lower bounds. For example, the expression `a < b` can be statically reduced to `true` if the upper bound of `a` is known to be less than the lower bound of  `b`.
 
 Size inference for RAW-Feldspar would be more involved than in the previous implementation due to the heavy reliance on monadic code and mutable data structures. It would seem reasonable to do it as an abstract interpretation of the first-order representation suggested above.
