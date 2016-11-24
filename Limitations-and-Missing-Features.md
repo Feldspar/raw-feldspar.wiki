@@ -5,7 +5,7 @@ There are various libraries from the previous implementation ([feldspar-language
   * [Repa-style multi-dimensional vectors](../../../../Feldspar/feldspar-language/blob/master/src/Feldspar/Vector.hs)
       - Many utility functions from there could also be added to the current vector library.
   * The [Par monad](../../../../Feldspar/feldspar-language/blob/master/src/Feldspar/Par.hs)
-      - It seems likely that it can be implemented just as a library on top of the [concurrency interface](../../blob/master/src/Feldspar/Run/Concurrent.hs).
+      - It seems likely that it can be implemented just as a library on top of the [concurrency interface](../blob/master/src/Feldspar/Run/Concurrent.hs).
   * [Bit vectors](../../../../Feldspar/feldspar-language/blob/master/src/Feldspar/BitVector.hs)
 
 # Data parallelism
@@ -44,6 +44,6 @@ One solution to this problem is to apply imperative optimizations on the monadic
 
 ## Size-based simplification
 
-The previous implementation used size inference to improve the work of the simplifier for numeric expressions with known upper and lower bounds. For example, the expression `a < b` can be statically reduced to `true` if the upper bound of `a` is known to be less than the lower bound of  `b`. Such cases are important, e.g. to remove bounds checks when compiling for arrays for known size.
+The previous implementation used size inference to improve the work of the simplifier for numeric expressions with known upper and lower bounds. For example, the expression `a < b` can be statically reduced to `true` if the upper bound of `a` is known to be less than the lower bound of  `b`. Such cases are important, e.g. to remove bounds checks when compiling for arrays of known size.
 
 Size inference for RAW-Feldspar would be more involved than in the previous implementation due to the heavy reliance on monadic code and mutable data structures. It would seem reasonable to do it as an abstract interpretation of the first-order representation suggested above.
